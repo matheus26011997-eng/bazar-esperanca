@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bazar Esperança - Moda Sustentável</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fdf6f0 0%, #f9e9e0 100%);
+            color: #333;
+        }
+
+        .header {
+            background: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 5%;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #d46b4b;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            font-size: 0.9rem;
+            color: #999;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #d46b4b;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #d46b4b;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero {
+            margin-top: 80px;
+            padding: 4rem 5%;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1556905055-8f358a7a47b2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content h2 {
+            font-size: 3rem;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: #d46b4b;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #b5573a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(212,107,75,0.3);
+        }
+
+        .section {
+            padding: 4rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #d46b4b;
+            margin: 1rem auto;
+        }
+
+        .produtos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 2rem;
+        }
+
+        .produto-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .produto-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .produto-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .produto-card:hover .produto-img {
+            transform: scale(1.05);
+        }
+
+        .produto-info {
+            padding: 1.5rem;
+        }
+
+        .produto-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .produto-desc {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .produto-preco {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #d46b4b;
+            margin-bottom: 1rem;
+        }
+
+        .btn-comprar {
+            width: 100%;
+            padding: 0.8rem;
+            background: #d46b4b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-comprar:hover {
+            background: #b5573a;
+        }
+
+        .carrinho-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .carrinho-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .carrinho-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .carrinho-total {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #d46b4b;
+            margin: 1rem 0;
+            text-align: right;
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1rem;
+        }
+
+        .btn-whatsapp:hover {
+            background: #128C7E;
+        }
+
+        .footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 3rem;
+            margin-top: 4rem;
+        }
+
+        .footer p {
+            margin-bottom: 1rem;
+        }
+
+        .instagram-link {
+            color: #d46b4b;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+            
+            .produtos-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>Bazar Esperança</h1>
+                <span>Moda sustentável</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="active">Início</a>
+                <a href="#destaques">Destaques</a>
+                <a href="#todos">Todos os Produtos</a>
+                <a href="#sobre">Sobre</a>
+            </div>
+            <div class="cart-icon" onclick="abrirCarrinho()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>Moda com propósito</h2>
+            <p>Roupas de qualidade, preços justos e um mundo mais sustentável</p>
+            <a href="#destaques" class="btn">Ver Destaques</a>
+        </div>
+    </section>
+
+    <section id="destaques" class="section">
+        <h2 class="section-title">Destaques da Semana</h2>
+        <div class="produtos-grid" id="destaques-container">
+            <div class="loading">Carregando...</div>
+        </div>
+    </section>
+
+    <section id="todos" class="section">
+        <h2 class="section-title">Todos os Produtos</h2>
+        <div class="produtos-grid" id="todos-container">
+            <div class="loading">Carregando...</div>
+        </div>
+    </section>
+
+    <section id="sobre" class="section">
+        <h2 class="section-title">Sobre o Bazar</h2>
+        <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+            <p style="font-size: 1.2rem; line-height: 1.8; color: #666;">
+                O Bazar Esperança nasceu do sonho de tornar a moda mais acessível e sustentável. 
+                Cada peça é selecionada com carinho, pensando no estilo e no bolso de nossas clientes.
+            </p>
+            <p style="font-size: 1.1rem; margin-top: 2rem;">
+                <i class="fas fa-heart" style="color: #d46b4b;"></i> 
+                Siga-nos no Instagram: 
+                <a href="https://instagram.com/bazar.esperanca2025" target="_blank" class="instagram-link">@bazar.esperanca2025</a>
+            </p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>📍 Localização: A combinar com a vendedora</p>
+        <p>📱 Instagram: @bazar.esperanca2025</p>
+        <p>💚 Moda sustentável que transforma vidas</p>
+        <p style="margin-top: 2rem; font-size: 0.9rem;">&copy; 2026 Bazar Esperança - Todos os direitos reservados</p>
+    </footer>
+
+    <div id="carrinho-modal" class="carrinho-modal">
+        <div class="carrinho-content">
+            <h2 style="margin-bottom: 1rem;">Seu Carrinho</h2>
+            <div id="carrinho-items"></div>
+            <div class="carrinho-total" id="carrinho-total">Total: R$ 0,00</div>
+            <button class="btn-whatsapp" onclick="finalizarCompra()">
+                <i class="fab fa-whatsapp"></i> Finalizar Pedido
+            </button>
+            <button class="btn" style="margin-top: 1rem; background: #999;" onclick="fecharCarrinho()">Continuar Comprando</button>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api';
+        let carrinho = [];
+
+        async function carregarProdutos() {
+            try {
+                const response = await fetch(`${API_URL}/produtos`);
+                const produtos = await response.json();
+                console.log('Produtos carregados:', produtos);
+                
+                const destaques = produtos.filter(p => p.destaque);
+                const todosContainer = document.getElementById('todos-container');
+                const destaquesContainer = document.getElementById('destaques-container');
+                
+                todosContainer.innerHTML = '';
+                destaquesContainer.innerHTML = '';
+                
+                produtos.forEach(produto => {
+                    const card = criarCardProduto(produto);
+                    todosContainer.innerHTML += card;
+                });
+                
+                destaques.forEach(produto => {
+                    const card = criarCardProduto(produto);
+                    destaquesContainer.innerHTML += card;
+                });
+            } catch (error) {
+                console.error('Erro ao carregar produtos:', error);
+            }
+        }
+
+        function criarCardProduto(produto) {
+            // CORREÇÃO: Construir o caminho completo da imagem
+            let caminhoImagem = produto.imagem;
+            
+            // Se não começar com http, adiciona o localhost
+            if (!caminhoImagem.startsWith('http')) {
+                caminhoImagem = `http://localhost:3000${caminhoImagem}`;
+            }
+            
+            console.log('Carregando imagem:', caminhoImagem);
+            
+            return `
+                <div class="produto-card">
+                    <img src="${caminhoImagem}" alt="${produto.nome}" class="produto-img" 
+                         onerror="this.src='https://via.placeholder.com/300x400?text=Sem+Imagem'; console.log('Erro ao carregar:', '${caminhoImagem}')">
+                    <div class="produto-info">
+                        <h3>${produto.nome}</h3>
+                        <p class="produto-desc">${produto.descricao}</p>
+                        <p class="produto-preco">R$ ${produto.preco.toFixed(2)}</p>
+                        <button class="btn-comprar" onclick="adicionarAoCarrinho(${produto.id}, '${produto.nome}', ${produto.preco})">
+                            Adicionar ao Carrinho
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function adicionarAoCarrinho(id, nome, preco) {
+            const itemExistente = carrinho.find(item => item.id === id);
+            
+            if (itemExistente) {
+                itemExistente.quantidade++;
+            } else {
+                carrinho.push({
+                    id,
+                    nome,
+                    preco,
+                    quantidade: 1
+                });
+            }
+            
+            atualizarCarrinho();
+            alert('Produto adicionado ao carrinho!');
+        }
+
+        function atualizarCarrinho() {
+            const totalItems = carrinho.reduce((acc, item) => acc + item.quantidade, 0);
+            document.getElementById('cart-count').textContent = totalItems;
+            
+            const carrinhoItems = document.getElementById('carrinho-items');
+            carrinhoItems.innerHTML = '';
+            
+            let total = 0;
+            
+            carrinho.forEach(item => {
+                total += item.preco * item.quantidade;
+                carrinhoItems.innerHTML += `
+                    <div class="carrinho-item">
+                        <div>
+                            <strong>${item.nome}</strong>
+                            <p>R$ ${item.preco.toFixed(2)} x ${item.quantidade}</p>
+                        </div>
+                        <div>
+                            <button onclick="removerItem(${item.id})" style="background: none; border: none; color: #d46b4b; cursor: pointer;">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('carrinho-total').textContent = `Total: R$ ${total.toFixed(2)}`;
+        }
+
+        function removerItem(id) {
+            carrinho = carrinho.filter(item => item.id !== id);
+            atualizarCarrinho();
+        }
+
+        function abrirCarrinho() {
+            document.getElementById('carrinho-modal').style.display = 'flex';
+        }
+
+        function fecharCarrinho() {
+            document.getElementById('carrinho-modal').style.display = 'none';
+        }
+
+        function finalizarCompra() {
+            if (carrinho.length === 0) {
+                alert('Carrinho vazio!');
+                return;
+            }
+            
+            const produtosTexto = carrinho.map(item => 
+                `${item.quantidade}x ${item.nome} - R$ ${(item.preco * item.quantidade).toFixed(2)}`
+            ).join('\n');
+            
+            const total = carrinho.reduce((acc, item) => acc + (item.preco * item.quantidade), 0);
+            
+            const mensagem = `Olá! Gostaria de comprar:\n${produtosTexto}\nTotal: R$ ${total.toFixed(2)}`;
+            
+            // 🔴 COLOQUE O NÚMERO DA SUA MÃE AQUI
+            const numeroWhatsApp = '5599999999999';
+            const link = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagem)}`;
+            
+            window.open(link, '_blank');
+        }
+
+        // Carregar produtos quando a página abrir
+        window.onload = function() {
+            console.log('Página carregada, buscando produtos...');
+            carregarProdutos();
+        };
+    </script>
+</body>
+</html>
