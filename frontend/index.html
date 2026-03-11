@@ -428,20 +428,16 @@
         }
 
         function criarCardProduto(produto) {
-            // CORREÇÃO: Construir o caminho completo da imagem
             let caminhoImagem = produto.imagem;
             
-            // Se não começar com http, adiciona o localhost
             if (!caminhoImagem.startsWith('http')) {
                 caminhoImagem = `http://localhost:3000${caminhoImagem}`;
             }
             
-            console.log('Carregando imagem:', caminhoImagem);
-            
             return `
                 <div class="produto-card">
                     <img src="${caminhoImagem}" alt="${produto.nome}" class="produto-img" 
-                         onerror="this.src='https://via.placeholder.com/300x400?text=Sem+Imagem'; console.log('Erro ao carregar:', '${caminhoImagem}')">
+                         onerror="this.src='https://via.placeholder.com/300x400?text=Sem+Imagem'">
                     <div class="produto-info">
                         <h3>${produto.nome}</h3>
                         <p class="produto-desc">${produto.descricao}</p>
@@ -528,14 +524,13 @@
             
             const mensagem = `Olá! Gostaria de comprar:\n${produtosTexto}\nTotal: R$ ${total.toFixed(2)}`;
             
-            // 🔴 COLOQUE O NÚMERO DA SUA MÃE AQUI
-            const numeroWhatsApp = '5599999999999';
+            // ✅ NÚMERO DA NIDE EREN (mãe) - 71 98133-0299
+            const numeroWhatsApp = '5571981330299';
             const link = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagem)}`;
             
             window.open(link, '_blank');
         }
 
-        // Carregar produtos quando a página abrir
         window.onload = function() {
             console.log('Página carregada, buscando produtos...');
             carregarProdutos();
