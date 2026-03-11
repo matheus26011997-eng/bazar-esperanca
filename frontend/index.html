@@ -413,6 +413,11 @@
                 todosContainer.innerHTML = '';
                 destaquesContainer.innerHTML = '';
                 
+                if (produtos.length === 0) {
+                    todosContainer.innerHTML = '<p style="text-align: center;">Nenhum produto encontrado</p>';
+                    return;
+                }
+                
                 produtos.forEach(produto => {
                     const card = criarCardProduto(produto);
                     todosContainer.innerHTML += card;
@@ -424,6 +429,8 @@
                 });
             } catch (error) {
                 console.error('Erro ao carregar produtos:', error);
+                document.getElementById('todos-container').innerHTML = 
+                    '<p style="text-align: center; color: red;">Erro ao carregar produtos</p>';
             }
         }
 
@@ -524,7 +531,7 @@
             
             const mensagem = `Olá! Gostaria de comprar:\n${produtosTexto}\nTotal: R$ ${total.toFixed(2)}`;
             
-            // ✅ NÚMERO DA NIDE EREN (mãe) - 71 98133-0299
+            // Número da Nide Eren (mãe) - 71 98133-0299
             const numeroWhatsApp = '5571981330299';
             const link = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagem)}`;
             

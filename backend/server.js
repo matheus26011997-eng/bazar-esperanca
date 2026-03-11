@@ -9,8 +9,15 @@ app.use(cors());
 app.use(express.json());
 app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
 
+// CORS adicional para garantir
+app.use((req, res, next) => {
+    res.header('Access-Control-Allow-Origin', '*');
+    res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept');
+    next();
+});
+
 // ============================================
-// PRODUTOS DO BAZAR ESPERANÇA - VERSÃO SIMPLIFICADA
+// PRODUTOS DO BAZAR ESPERANÇA
 // ============================================
 let produtos = [
     // VESTIDOS
@@ -334,13 +341,13 @@ app.get('/api/categoria/:categoria', (req, res) => {
     res.json(filtrados);
 });
 
-// Contato WhatsApp (coloque o número da sua mãe aqui)
+// Contato WhatsApp
 app.post('/api/contato', (req, res) => {
     const { nome, produtoId, mensagem } = req.body;
     const produto = produtos.find(p => p.id === produtoId);
     
-    // 🔴 COLOQUE O NÚMERO DA SUA MÃE AQUI (com DDD)
-    const numeroWhatsApp = "5599999999999";
+    // Número da Nide Eren (mãe)
+    const numeroWhatsApp = "5571981330299";
     const texto = `Olá! Meu nome é ${nome}. Tenho interesse no produto: ${produto?.nome || 'Consulta'}. ${mensagem}`;
     const linkWhatsApp = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(texto)}`;
     
